@@ -18,8 +18,9 @@ def is_outdated(row, today=None):
 
 def is_antivirus_off(row):
     """Kontrollerar om antivirus är avstängt."""
-    return row["antivirus"].strip().lower() == "nej"
+    antivirus = row["antivirus"].strip().lower()
 
+    return antivirus == "nej"
 
 def is_broken(row):
     """Kontrollerar om datorinformationen är ofullständig eller felaktig."""

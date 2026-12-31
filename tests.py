@@ -30,6 +30,13 @@ no_antivirus = {
     "antivirus": "Nej"
 }
 
+# Antivirus with lowercase and spaces
+no_antivirus_spaces = {
+    "Dator": "PC-006",
+    "senast uppdaterad": "2026-12-20",
+    "antivirus": " Nej "
+}
+
 # Missing information
 broken = {
     "Dator": "PC-004",
@@ -72,6 +79,8 @@ assert is_outdated(critical, today) == True
 assert is_antivirus_off(critical) == True
 assert is_broken(critical) == False
 
+# TEST 6: Antivirus with spaces and lowercase
+assert is_antivirus_off(no_antivirus_spaces) == True
 
 print("All tests passed!")
-print("5 test groups completed successfully.")
+print("6 test groups completed successfully.")
