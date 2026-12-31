@@ -1,19 +1,22 @@
 import csv
 
-from checks import is_outdated, is_antivirus_off
-
 from checks import (
     is_outdated,
     is_antivirus_off,
     is_broken
 )
 
+
 def load():
+    """Läser datorernas information från CSV-filen."""
     with open(
         "computers.csv",
-        encoding="utf-8"
+        mode="r",
+        encoding="utf-8-sig",
+        newline=""
     ) as file:
-        rows = list(csv.DictReader(file))
+        reader = csv.DictReader(file)
+        rows = list(reader)
 
     return rows
 
