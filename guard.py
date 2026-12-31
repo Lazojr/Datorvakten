@@ -1,8 +1,7 @@
 import csv
 
 from checks import (
-    is_outdated,
-    is_antivirus_off,
+    get_alarm_level,
     is_broken
 )
 
@@ -21,8 +20,8 @@ def load():
     return rows
 
 
-
 def check(rows):
+    """Kontrollerar datorerna och skapar säkerhetslarm."""
     alarms = []
     broken = 0
 
@@ -32,30 +31,21 @@ def check(rows):
             continue
 
         computer = row["Dator"]
+        alarm_level = get_alarm_level(row)
 
-        outdated = is_outdated(row)
-        antivirus_off = is_antivirus_off(row)
-
-        if outdated and antivirus_off:
+        if alarm_level == "KRITISKT":
             alarms.append(
                 f"KRITISKT: {computer} - "
                 "Outdated and antivirus is off"
             )
 
-        elif outdated:
+        elif alarm_level == "VARNING":
             alarms.append(
                 f"VARNING: {computer} - "
-                "Not updated in 30 days"
-            )
-
-        elif antivirus_off:
-            alarms.append(
-                f"VARNING: {computer} - "
-                "Antivirus is turned off"
+                "Security problem detected"
             )
 
     return alarms, broken
-
 
 
 try:
@@ -71,4 +61,3 @@ try:
 
 except FileNotFoundError as error:
     print(f"Could not check. Missing file: {error.filename}")
-
