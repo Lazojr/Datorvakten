@@ -1,0 +1,77 @@
+
+from checks import (
+    is_outdated,
+    is_antivirus_off,
+    is_broken
+)
+
+from datetime import date
+
+today = date(2026, 12, 31)
+
+# Normal computer
+normal = {
+    "Dator": "PC-001",
+    "senast uppdaterad": "2026-12-20",
+    "antivirus": "Ja"
+}
+
+# Outdated computer
+old = {
+    "Dator": "PC-002",
+    "senast uppdaterad": "2026-11-30",
+    "antivirus": "Ja"
+}
+
+# Antivirus turned off
+no_antivirus = {
+    "Dator": "PC-003",
+    "senast uppdaterad": "2026-12-20",
+    "antivirus": "Nej"
+}
+
+# Missing information
+broken = {
+    "Dator": "PC-004",
+    "senast uppdaterad": "",
+    "antivirus": "Ja"
+}
+
+# Critical computer: outdated and no antivirus
+critical = {
+    "Dator": "PC-005",
+    "senast uppdaterad": "2026-10-01",
+    "antivirus": "Nej"
+}
+
+
+# TEST 1: Normal computer
+assert is_outdated(normal, today) == False
+assert is_antivirus_off(normal) == False
+assert is_broken(normal) == False
+
+
+# TEST 2: Outdated computer
+assert is_outdated(old, today) == True
+assert is_antivirus_off(old) == False
+assert is_broken(old) == False
+
+
+# TEST 3: Antivirus turned off
+assert is_outdated(no_antivirus, today) == False
+assert is_antivirus_off(no_antivirus) == True
+assert is_broken(no_antivirus) == False
+
+
+# TEST 4: Missing information
+assert is_broken(broken) == True
+
+
+# TEST 5: Critical computer
+assert is_outdated(critical, today) == True
+assert is_antivirus_off(critical) == True
+assert is_broken(critical) == False
+
+
+print("All tests passed!")
+print("5 test groups completed successfully.")

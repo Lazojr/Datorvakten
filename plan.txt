@@ -1,0 +1,7 @@
+Mitt verktyg:Datorerna på jobbet
+Problemet: Oaktiverade antivirus och ouppdaterade datorer
+Varför det är viktigt: Skapa ökad attackyta som anfallare kan utnyttja
+Regel 1: Kolla ifall datorer har uppdaterades de senaste 30 dagarna
+Regel 2: kolla ifall antivirus är aktiverat
+AI:n frågade mig: Vilka datorer ska det kontrollera
+Jag bestämde: Kontrollera alla företagets datorer; administratörernas datorer är extra viktiga.
