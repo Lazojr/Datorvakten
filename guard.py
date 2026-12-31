@@ -2,7 +2,7 @@ import csv
 
 from checks import (
     get_alarm_level,
-    is_broken
+    get_errors
 )
 
 
@@ -23,11 +23,20 @@ def load():
 def check(rows):
     """Kontrollerar datorerna och skapar säkerhetslarm."""
     alarms = []
-    broken = 0
+    errors_found = []
 
     for row in rows:
-        if is_broken(row):
-            broken += 1
+        errors = get_errors(row)
+
+        if errors:
+            computer = row.get("Dator", "").strip()
+            computer = computer or "Unknown computer"
+
+            for error in errors:
+                errors_found.append(
+                    f"{computer}: {error}"
+                )
+
             continue
 
         computer = row["Dator"]
@@ -45,19 +54,33 @@ def check(rows):
                 "Security problem detected"
             )
 
-    return alarms, broken
+    return alarms, errors_found
 
 
 try:
     rows = load()
-    alarms, broken = check(rows)
+    alarms, errors_found = check(rows)
+
+    broken_computers = len({
+        error.split(": ", 1)[0]
+        for error in errors_found
+    })
 
     print(f"Computers checked: {len(rows)}")
-    print(f"Could not read: {broken}")
+    print(f"Could not read: {broken_computers}")
     print(f"Security alarms: {len(alarms)}")
 
-    for alarm in alarms:
-        print(f"ALARM: {alarm}")
+    if errors_found:
+        print("\nDATA ERRORS:")
+
+        for error in errors_found:
+            print(f"ERROR: {error}")
+
+    if alarms:
+        print("\nSECURITY ALARMS:")
+
+        for alarm in alarms:
+            print(f"ALARM: {alarm}")
 
 except FileNotFoundError as error:
     print(f"Could not check. Missing file: {error.filename}")

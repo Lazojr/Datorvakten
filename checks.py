@@ -24,27 +24,38 @@ def is_antivirus_off(row):
     return antivirus == "nej"
 
 
+def get_errors(row):
+    """Identifierar felaktig eller saknad datorinformation."""
+
+    errors = []
+
+    computer = row.get("Dator", "").strip()
+    updated = row.get("senast uppdaterad", "").strip()
+    antivirus = row.get("antivirus", "").strip()
+
+    if not computer:
+        errors.append("Computer name is missing")
+
+    if not updated:
+        errors.append("Update date is missing")
+    else:
+        try:
+            date.fromisoformat(updated)
+        except ValueError:
+            errors.append(f"Invalid date format ({updated})")
+
+    if not antivirus:
+        errors.append("Antivirus information is missing")
+    elif antivirus.lower() not in ["ja", "nej"]:
+        errors.append(f"Invalid antivirus value ({antivirus})")
+
+    return errors
+
+
 def is_broken(row):
-    """Kontrollerar om datorns information saknas eller är felaktig."""
+    """Kontrollerar om datorns information är felaktig."""
 
-    if not row.get("Dator"):
-        return True
-
-    if not row.get("senast uppdaterad"):
-        return True
-
-    if not row.get("antivirus"):
-        return True
-
-    try:
-        date.fromisoformat(row["senast uppdaterad"])
-    except ValueError:
-        return True
-
-    if row["antivirus"].strip().lower() not in ["ja", "nej"]:
-        return True
-
-    return False
+    return len(get_errors(row)) > 0
 
 
 def get_alarm_level(row):
