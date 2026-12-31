@@ -1,6 +1,9 @@
+
 from datetime import date
 
+
 def is_outdated(row, today=None):
+    """Kontrollerar om datorn inte uppdaterats på minst 30 dagar."""
     if today is None:
         today = date.today()
 
@@ -12,10 +15,14 @@ def is_outdated(row, today=None):
 
     return days >= 30
 
+
 def is_antivirus_off(row):
+    """Kontrollerar om antivirus är avstängt."""
     return row["antivirus"].strip().lower() == "nej"
 
+
 def is_broken(row):
+    """Kontrollerar om datorinformationen är ofullständig eller felaktig."""
     if not row.get("Dator"):
         return True
 
